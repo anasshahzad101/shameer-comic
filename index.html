@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tommy and the Tidy Bot Trouble — A Funny 3D Comic Adventure</title>
+<meta name="description" content="He built it to clean... what could go wrong? Read Issue #1 of Tommy and the Tidy Bot Trouble in an interactive 3D flip-book comic reader." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" /></noscript>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- animated comic background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="halftone-overlay" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand">
+    <span class="brand-bot">🤖</span>
+    <span class="brand-text">TIDY&nbsp;BOT</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#story">Story</a>
+    <a href="#reader">Read It</a>
+    <a href="#cast">Characters</a>
+    <a href="#lesson">The Lesson</a>
+  </nav>
+  <a href="#reader" class="btn btn-mini">▶ Read Comic</a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="issue-tag">★ ISSUE #1 · FIRST ADVENTURE ★</div>
+      <h1 class="hero-title">
+        <span class="t-yellow">TOMMY</span>
+        <span class="t-and">AND THE</span>
+        <span class="t-blue">TIDY BOT</span>
+        <span class="t-red">TROUBLE</span>
+      </h1>
+      <p class="hero-sub">He built it to clean… <b>what could go wrong?</b> 💥</p>
+      <p class="hero-desc">A laugh-out-loud comic about a genius (kinda) kid, a junk-powered robot, and one very messy mistake.</p>
+      <div class="hero-cta">
+        <a href="#reader" class="btn btn-primary">📖 Read the Comic</a>
+        <a href="#cast" class="btn btn-ghost">🤖 Meet Tidy Bot</a>
+      </div>
+      <div class="hero-badges">
+        <span class="mini-badge">😂 Funny</span>
+        <span class="mini-badge">💡 Inventing</span>
+        <span class="mini-badge">🤝 Teamwork</span>
+        <span class="mini-badge">👦 Ages 6–12</span>
+      </div>
+    </div>
+
+    <div class="hero-cover-wrap">
+      <div class="cover-3d" id="cover3d">
+        <div class="cover-shine"></div>
+        <img src="assets/pages/page-01.jpg" alt="Tommy and the Tidy Bot Trouble — comic cover" class="cover-img" />
+        <div class="cover-badge burst">A FUNNY<br>COMIC!</div>
+      </div>
+      <div class="cover-floor"></div>
+    </div>
+  </div>
+  <a href="#story" class="scroll-cue" aria-label="Scroll down">
+    <span></span>SCROLL
+  </a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>BEEP!</span><span>💥 CRASH!</span><span>WHIRR!</span><span>ZOOM!</span><span>🤖 TIDY BOT</span><span>BEEP!</span><span>💥 CRASH!</span><span>WHIRR!</span><span>ZOOM!</span><span>🤖 TIDY BOT</span>
+  </div>
+</div>
+
+<!-- ============ STORY ============ -->
+<section class="story" id="story">
+  <div class="section-head">
+    <span class="kicker">The Setup</span>
+    <h2 class="section-title">What's the <span class="hl">Trouble?</span></h2>
+  </div>
+  <div class="story-grid">
+    <article class="story-card pop">
+      <div class="story-emoji">😴</div>
+      <h3>Smart… but SO lazy</h3>
+      <p>Tommy lives alone in a tiny apartment. He's a genius (kinda) who loves inventing and hates cleaning. His plan: <i>Invent ✓ · Eat ✓ · Clean ✗</i></p>
+    </article>
+    <article class="story-card pop">
+      <div class="story-emoji">💡</div>
+      <h3>A brilliant idea</h3>
+      <p>"I'll build a cleaning robot!" Out of a toy duck, some wires, and junk from his bag, Tommy works all night to build <b>Tidy Bot V1.0</b>.</p>
+    </article>
+    <article class="story-card pop">
+      <div class="story-emoji">💥</div>
+      <h3>What could go wrong?</h3>
+      <p>One tiny coding mistake and… WHIRR! CRASH! ZOOM! Tidy Bot makes an even <b>BIGGER</b> mess than before!</p>
+    </article>
+    <article class="story-card pop">
+      <div class="story-emoji">🏆</div>
+      <h3>The comeback</h3>
+      <p>Tommy cleans up, fixes the code, and Tidy Bot becomes a hero — winning the <b>Young Inventor Award!</b></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 3D READER ============ -->
+<section class="reader" id="reader">
+  <div class="section-head">
+    <span class="kicker">The Main Event</span>
+    <h2 class="section-title">Read the <span class="hl">Full Comic</span> in 3D</h2>
+    <p class="section-note">Flip the pages like a real book — click the corners, use the buttons, or your ← → arrow keys.</p>
+  </div>
+
+  <div class="book-stage">
+    <button class="page-nav prev" id="btnPrev" aria-label="Previous page">‹</button>
+
+    <div class="book-scene">
+      <div class="book" id="book"><!-- papers injected by JS --></div>
+    </div>
+
+    <button class="page-nav next" id="btnNext" aria-label="Next page">›</button>
+  </div>
+
+  <div class="reader-controls">
+    <span class="page-counter" id="pageCounter">Cover</span>
+    <div class="reader-dots" id="readerDots"></div>
+    <button class="btn btn-ghost btn-mini" id="btnFull">⛶ Fullscreen</button>
+  </div>
+</section>
+
+<!-- ============ CHARACTERS ============ -->
+<section class="cast" id="cast">
+  <div class="section-head">
+    <span class="kicker">The Cast</span>
+    <h2 class="section-title">Meet the <span class="hl">Heroes</span></h2>
+  </div>
+  <div class="cast-grid">
+    <article class="cast-card tilt">
+      <div class="cast-media"><img src="assets/pages/page-03.jpg" alt="Tommy" /></div>
+      <div class="cast-body">
+        <h3>Tommy</h3>
+        <span class="cast-role">The Genius (Kinda)</span>
+        <p>An 11-year-old inventor with wild hair and a bag full of ideas — not homework. Brilliant, hilarious, and allergic to cleaning.</p>
+      </div>
+    </article>
+    <article class="cast-card tilt featured">
+      <div class="cast-media"><img src="assets/pages/page-04.jpg" alt="Tidy Bot" /></div>
+      <div class="cast-body">
+        <h3>Tidy Bot <span class="v-tag">V1.0</span></h3>
+        <span class="cast-role">Cleaning… Sort Of!</span>
+        <p>A lovable junk-powered robot built from a bucket, a toy duck, and a whole lot of wires. Great heart, questionable coding.</p>
+      </div>
+    </article>
+    <article class="cast-card tilt">
+      <div class="cast-media"><img src="assets/pages/page-08.jpg" alt="The Principal and friends" /></div>
+      <div class="cast-body">
+        <h3>The School</h3>
+        <span class="cast-role">Tommy's Biggest Fans</span>
+        <p>From the Principal handing out the Young Inventor Award to the whole crew at Riverside School — everyone cheers Tidy Bot on.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ LESSON ============ -->
+<section class="lesson" id="lesson">
+  <div class="lesson-burst">
+    <span class="lesson-kicker">And Tommy learned something important…</span>
+    <blockquote class="lesson-quote">"Good ideas work best with <span class="u">HARD WORK</span>!"</blockquote>
+    <p class="lesson-sub">Together, they built more than a robot… <b>a better world.</b> 🤝❤️</p>
+    <a href="#reader" class="btn btn-primary">Read it again from the top ↺</a>
+  </div>
+</section>
+
+<!-- ============ THE END / FOOTER ============ -->
+<footer class="footer" id="footer">
+  <div class="the-end">THE END <span>😊</span></div>
+  <p class="footer-tag">Tommy and the Tidy Bot Trouble · Issue #1</p>
+  <p class="footer-fine">A funny comic adventure · Dream · Build · Clean · Repeat.</p>
+  <div class="footer-mini">Made with ❤️ for young inventors everywhere.</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
