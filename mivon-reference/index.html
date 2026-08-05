@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mivon-Style Reference — Creative Agency Motion Kit</title>
+  <meta name="description" content="A rebuilt, fully-commented reference of the 'Mivon' creative-agency look: dark, typographic, and motion-heavy. For use as a design/animation reference." />
+
+  <!-- Anti-FOUC gate: mark that JS is available the instant the page parses.
+       CSS uses the .js class to hide elements' pre-animation state so we never
+       flash un-animated content. If JS is OFF, nothing is hidden = graceful. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Display + body fonts. Loaded from Google Fonts when the network allows;
+       falls back to the system stack (see --font-* tokens) when blocked. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Vendored library CSS (Swiper + Lenis). Local copies → works offline. -->
+  <link rel="stylesheet" href="vendor/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="vendor/lenis.css" />
+
+  <!-- Our design system + components -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       CUSTOM CURSOR (6.2)
+       Two nodes: a 1:1 dot and a lagging ring. app.js positions them and adds
+       .is-hover over any link / [data-cursor] element. Hidden on touch.
+       ====================================================================== -->
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       PRELOADER (6.1)
+       Counts 0→100 while assets settle, then a GSAP timeline slides the panel
+       up (the "curtain") and hands off to the hero reveal.
+       ====================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__count" data-count>0</div>
+    <div class="preloader__bar"><i data-count-bar></i></div>
+  </div>
+
+  <!-- =========================================================================
+       HEADER (6.3)  — fixed; hides on scroll-down, shows on scroll-up.
+       ====================================================================== -->
+  <header class="header" id="header">
+    <a class="header__logo" href="#" data-cursor>mivon<b>.</b></a>
+    <nav class="header__nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">Studio</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuOpen" aria-expanded="false" aria-controls="menu">
+      Menu <span class="bars"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <!-- =========================================================================
+       FULLSCREEN MENU (6.4) — clip-path wipe + staggered link reveal.
+       ====================================================================== -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="menu__close" id="menuClose">Close ✕</button>
+    <ul class="menu__list">
+      <li><a href="#work" data-cursor>Work</a></li>
+      <li><a href="#about" data-cursor>Studio</a></li>
+      <li><a href="#services" data-cursor>Services</a></li>
+      <li><a href="#contact" data-cursor>Contact</a></li>
+    </ul>
+    <div class="menu__meta">
+      <span>hello@mivon.studio</span>
+      <span>Instagram</span>
+      <span>Behance</span>
+      <span>LinkedIn</span>
+    </div>
+  </div>
+
+  <!-- Everything scrollable lives in #scroll so Lenis has a single wrapper. -->
+  <main id="scroll">
+
+    <!-- =======================================================================
+         HERO (6.5)
+         Label → giant line-masked heading → deck + rotating scroll badge.
+         A stroked "ghost" word parallaxes behind everything.
+         ==================================================================== -->
+    <section class="hero container" id="top">
+      <span class="hero__ghost" data-parallax data-speed="-0.15" aria-hidden="true">STUDIO</span>
+
+      <p class="label hero__label" data-reveal="fade">
+        <span class="dot">(01)</span> — Creative Studio · Est. 2019
+      </p>
+
+      <!-- data-split="lines" tells app.js to break this into line-masks and
+           reveal them one by one. Keep the markup as plain text + <br>. -->
+      <h1 class="display hero__title" data-split="lines">
+        We build <em>brands</em> that move people, pixel by pixel.
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__deck" data-reveal="fade">
+          An independent design &amp; motion studio crafting identities, websites
+          and campaigns for ambitious teams across the globe.
+        </p>
+        <div class="scroll-badge" data-reveal="fade" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs><path id="circle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
+            <text font-size="9.5" letter-spacing="2.4" fill="currentColor">
+              <textPath href="#circle">SCROLL DOWN · SCROLL DOWN · </textPath>
+            </text>
+          </svg>
+          <span class="arrow">↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MARQUEE (6.6) — velocity-reactive infinite ribbon.
+         app.js clones the track for a seamless loop.
+         ==================================================================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>Branding</span><span>Web Design</span><span>Motion</span>
+        <span>Art Direction</span><span>Strategy</span><span>Development</span>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         ABOUT (6.7) — word-by-word scrubbed reveal (--faint → --text).
+         ==================================================================== -->
+    <section class="section container" id="about">
+      <div class="section-head">
+        <p class="label" data-reveal="fade"><span class="dot">(02)</span> — Studio</p>
+        <p class="reveal-words" data-split="words">
+          We are a small team of designers, animators and developers who believe
+          the best work lives at the intersection of clarity and craft. We shape
+          brands that feel alive and interfaces that feel effortless.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SERVICES (6.8) — hover-reveal list with a cursor-following preview.
+         Each row carries data-preview with the gradient used for its thumbnail.
+         ==================================================================== -->
+    <section class="section container" id="services">
+      <div class="section-head">
+        <p class="label" data-reveal="fade"><span class="dot">(03)</span> — Services</p>
+        <h2 class="h2" data-split="lines">What we do</h2>
+      </div>
+
+      <ul class="services__list" data-services>
+        <li class="service" data-preview="linear-gradient(135deg,#c6ff3a,#141414)">
+          <span class="service__idx">01</span>
+          <span class="service__name">Brand Identity</span>
+          <span class="service__tags">Logo · Systems · Guidelines</span>
+        </li>
+        <li class="service" data-preview="linear-gradient(135deg,#ff7a59,#141414)">
+          <span class="service__idx">02</span>
+          <span class="service__name">Web Design</span>
+          <span class="service__tags">UX · UI · Prototyping</span>
+        </li>
+        <li class="service" data-preview="linear-gradient(135deg,#59a7ff,#141414)">
+          <span class="service__idx">03</span>
+          <span class="service__name">Motion &amp; 3D</span>
+          <span class="service__tags">Animation · WebGL · Film</span>
+        </li>
+        <li class="service" data-preview="linear-gradient(135deg,#d59bff,#141414)">
+          <span class="service__idx">04</span>
+          <span class="service__name">Development</span>
+          <span class="service__tags">Frontend · CMS · Shopify</span>
+        </li>
+      </ul>
+
+      <!-- The single floating preview element the list re-uses on hover -->
+      <div class="service-preview" data-service-preview aria-hidden="true">
+        <div class="ph"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SELECTED WORK (6.9) — PINNED horizontal scroll (flagship effect).
+         On desktop app.js pins .works__pin and translates .works__track on X
+         as you scroll vertically. On touch / reduced-motion it stays a grid.
+         ==================================================================== -->
+    <section class="works" id="work">
+      <div class="container" style="padding-bottom: clamp(2rem,4vw,4rem)">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="label" data-reveal="fade"><span class="dot">(04)</span> — Selected Work</p>
+          <h2 class="h2" data-split="lines">Recent projects</h2>
+        </div>
+      </div>
+
+      <div class="works__pin" data-works-pin>
+        <div class="works__track" data-works-track>
+          <!-- Each card: gradient placeholder (.ph) parallaxes inside its frame. -->
+          <article class="work-card">
+            <div class="work-card__media">
+              <span class="work-card__num">(01)</span>
+              <div class="ph" data-work-img style="background:linear-gradient(160deg,#c6ff3a 0%,#0b0b0b 70%)"></div>
+            </div>
+            <div class="work-card__meta">
+              <span class="work-card__title">Nova Type Foundry</span>
+              <span class="work-card__cat">Branding</span>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-card__media">
+              <span class="work-card__num">(02)</span>
+              <div class="ph" data-work-img style="background:linear-gradient(160deg,#ff7a59 0%,#0b0b0b 70%)"></div>
+            </div>
+            <div class="work-card__meta">
+              <span class="work-card__title">Halo Finance</span>
+              <span class="work-card__cat">Web · Motion</span>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-card__media">
+              <span class="work-card__num">(03)</span>
+              <div class="ph" data-work-img style="background:linear-gradient(160deg,#59a7ff 0%,#0b0b0b 70%)"></div>
+            </div>
+            <div class="work-card__meta">
+              <span class="work-card__title">Field Studio</span>
+              <span class="work-card__cat">Identity</span>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-card__media">
+              <span class="work-card__num">(04)</span>
+              <div class="ph" data-work-img style="background:linear-gradient(160deg,#d59bff 0%,#0b0b0b 70%)"></div>
+            </div>
+            <div class="work-card__meta">
+              <span class="work-card__title">Orbit Labs</span>
+              <span class="work-card__cat">Product · 3D</span>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-card__media">
+              <span class="work-card__num">(05)</span>
+              <div class="ph" data-work-img style="background:linear-gradient(160deg,#f5e9d0 0%,#0b0b0b 70%)"></div>
+            </div>
+            <div class="work-card__meta">
+              <span class="work-card__title">Meridian Coffee</span>
+              <span class="work-card__cat">Packaging</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         STATS (6.10) — counters that tick up when scrolled into view.
+         ==================================================================== -->
+    <section class="section container">
+      <div class="stats">
+        <div class="stat"><div class="stat__num" data-counter="120"><span data-counter-val>0</span><span class="suffix">+</span></div><div class="stat__label">Projects shipped</div></div>
+        <div class="stat"><div class="stat__num" data-counter="38"><span data-counter-val>0</span><span class="suffix">+</span></div><div class="stat__label">Global clients</div></div>
+        <div class="stat"><div class="stat__num" data-counter="14"><span data-counter-val>0</span></div><div class="stat__label">Awards won</div></div>
+        <div class="stat"><div class="stat__num" data-counter="99"><span data-counter-val>0</span><span class="suffix">%</span></div><div class="stat__label">Client retention</div></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TESTIMONIALS (6.11) — Swiper slider with custom prev/next.
+         ==================================================================== -->
+    <section class="section container quotes">
+      <div class="section-head">
+        <p class="label" data-reveal="fade"><span class="dot">(05)</span> — Words</p>
+        <h2 class="h2" data-split="lines">Kind words</h2>
+      </div>
+
+      <div class="swiper" data-quotes>
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><blockquote class="quote"><p class="quote__text">“They turned a vague idea into a brand our whole company rallied behind. The motion work alone doubled our launch engagement.”</p><footer class="quote__by">— Ava Chen, CEO, Halo Finance</footer></blockquote></div>
+          <div class="swiper-slide"><blockquote class="quote"><p class="quote__text">“Rare to find a studio this fast that never trades away craft. Every detail was considered, every deadline met.”</p><footer class="quote__by">— Marcus Reed, Founder, Orbit Labs</footer></blockquote></div>
+          <div class="swiper-slide"><blockquote class="quote"><p class="quote__text">“The site feels alive. Our customers keep telling us how good it feels to use — that's the whole game.”</p><footer class="quote__by">— Lena Ortiz, CMO, Field Studio</footer></blockquote></div>
+        </div>
+      </div>
+      <div class="quotes__nav">
+        <button data-quote-prev aria-label="Previous">←</button>
+        <button data-quote-next aria-label="Next">→</button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CTA (6.12) — giant heading + magnetic circular button.
+         ==================================================================== -->
+    <section class="section container cta" id="contact">
+      <h2 class="display cta__title" data-split="lines">
+        Let's make<br>something <em>bold</em>.
+      </h2>
+      <a class="btn-magnetic" href="mailto:hello@mivon.studio" data-magnetic data-cursor>
+        <span>Get in touch</span>
+      </a>
+    </section>
+
+    <!-- =======================================================================
+         FOOTER (6.13)
+         ==================================================================== -->
+    <footer class="footer container">
+      <div class="footer__big" data-split="lines">mivon<span class="accent">.</span></div>
+
+      <div class="footer__cols">
+        <div><h4>Studio</h4><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a></div>
+        <div><h4>Social</h4><a href="#">Instagram</a><a href="#">Behance</a><a href="#">LinkedIn</a></div>
+        <div><h4>Contact</h4><a href="mailto:hello@mivon.studio">hello@mivon.studio</a><a href="tel:+10000000000">+1 000 000 0000</a></div>
+        <div><h4>Location</h4><a href="#">Lisbon — 38.7°N</a><a href="#">Remote — Worldwide</a></div>
+      </div>
+
+      <div class="footer__bar">
+        <span>© 2026 Mivon Studio — Reference build.</span>
+        <button class="to-top" data-to-top>Back to top ↑</button>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================================
+       SCRIPTS
+       Order matters: libraries first (they attach globals), then our app.
+       All are LOCAL vendor copies so this runs with zero network access.
+       ====================================================================== -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/swiper-bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
